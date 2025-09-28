@@ -1,0 +1,18 @@
+{
+"name": "cracked-server",
+"version": "1.0.0",
+"description": "Authoritative WebSocket server for CRACKED game (with persistent state)",
+"main": "server.js",
+"scripts": {
+"start": "node server.js",
+"dev": "nodemon server.js"
+},
+"dependencies": {
+"fs-extra": "^11.1.1",
+"ws": "^8.13.0"
+},
+"devDependencies": {
+"nodemon": "^2.0.22"
+},
+"license": "MIT"
+}
