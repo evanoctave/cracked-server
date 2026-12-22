@@ -1,10 +1,8 @@
 services:
-- type: web
-name: cracked-server
-env: node
-plan: free
-buildCommand: ""
-startCommand: "node server.js"
-envVars:
-- key: PORT
-value: "8080"
+  - type: web
+    name: cracked-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /

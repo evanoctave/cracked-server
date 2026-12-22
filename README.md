@@ -12,7 +12,7 @@ npm install
 npm start
 
 
-Server listens on `ws://0.0.0.0:8080` by default. Use the client HTML and point the WebSocket URL to this address (or use your machine IP for other devices on the LAN).
+Server listens on `ws://0.0.0.0:8080` by default (set `PORT` to change it). Use the client HTML and point the WebSocket URL to this address (or use your machine IP for other devices on the LAN).
 
 
 State is persisted to `state.json` atomically. To reset, stop the server and remove `state.json`.
@@ -25,3 +25,22 @@ State is persisted to `state.json` atomically. To reset, stop the server and rem
 
 
 The server will run 24/7 on Render (or other cloud provider), so your clients will remain connected even when your local machine is off.
+
+
+## Protocol
+
+All messages are JSON. The server holds the only real copy of the game state.
+
+| Direction | Message | Meaning |
+|---|---|---|
+| server → client | `{"type":"state","state":{...}}` | Sent on connect and after every change. |
+| client → server | `{"type":"get"}` | Ask for the current state. |
+| client → server | `{"type":"update","patch":{...}}` | Replace top-level keys (`players`, `draftOrder`, `currentDraftPick`, `phase`, `pendingVerifications`). The server bumps `version` and broadcasts the new state to everyone. |
+| client → server | `{"type":"ping"}` | Server answers `{"type":"pong"}`. |
+| server → client | `{"type":"error","error":"..."}` | The last message was rejected. |
+
+A plain HTTP `GET /` returns a small JSON health check.
+
+## Tests
+
+npm test
